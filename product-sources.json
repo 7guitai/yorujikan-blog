@@ -651,5 +651,194 @@
    "asin": "B0GGMT7ZTR",
    "rakuten_item": "https://item.rakuten.co.jp/netbaby/4902705130685/"
   }
+ ],
+ "osechi-guzai-stock-best5.mdx": [
+  {
+   "name": "くり屋南陽軒 栗きんとん5個・栗柿5個詰め合わせ",
+   "asin": "B07Q8K4ZZY",
+   "rakuten_item": "https://item.rakuten.co.jp/okashi/kuri-kaki-tsume-10sale/"
+  },
+  {
+   "name": "夜久野物産 丹波黒豆煮330g（固形量180g）",
+   "asin": null,
+   "rakuten_item": "https://item.rakuten.co.jp/kyoto-yakuno/kuromameni-2/"
+  },
+  {
+   "name": "鈴廣 謹上蒲鉾紅白2本包",
+   "asin": null,
+   "rakuten_item": "https://item.rakuten.co.jp/kamaboko/454330/"
+  },
+  {
+   "name": "ちこり村 栗きんとん4個入",
+   "asin": null,
+   "rakuten_item": "https://item.rakuten.co.jp/saladcosmo/kurikinton010c/"
+  },
+  {
+   "name": "森源 数の子たっぷり一本羽松前漬500g",
+   "asin": null,
+   "rakuten_item": "https://item.rakuten.co.jp/morigen/kagran-009/"
+  }
+ ],
+ "seidenki-taisaku-best5.mdx": [
+  {
+   "name": "静電気除去ブレスレット RP1（ブレスレット・キーホルダーセット）",
+   "asin": null,
+   "rakuten_item": "https://item.rakuten.co.jp/yukaiya/10001180/"
+  },
+  {
+   "name": "静電気ラボ 静電気防止スプレー 300g",
+   "asin": "B0DP8TRPSD",
+   "rakuten_item": "https://item.rakuten.co.jp/esurf-ec/seidenki01/"
+  },
+  {
+   "name": "ZEROA 静電気除去キーホルダー Anti Shoc AS-0001",
+   "asin": "B001B1MA8M",
+   "rakuten_item": "https://item.rakuten.co.jp/lauda/as-0001/"
+  },
+  {
+   "name": "ゆかい屋 静電気除去キーホルダー",
+   "asin": null,
+   "rakuten_item": "https://item.rakuten.co.jp/yukaiya/10001209/"
+  },
+  {
+   "name": "ライオン エレガード 大 160ml",
+   "asin": "B00137E51O",
+   "rakuten_item": null
+  }
+ ],
+ "pet-kisei-goods-best5.mdx": [
+  {
+   "name": "TP-Link Tapo C200 ペットカメラ（フルHD・パンチルト見守りカメラ）",
+   "asin": "B07YG7RNF2",
+   "rakuten_item": "https://item.rakuten.co.jp/tplinkdirect/6935364053239-new/"
+  },
+  {
+   "name": "プラスアクア2 猫・犬専用循環浄水給水器 UE-WF06",
+   "asin": null,
+   "rakuten_item": "https://item.rakuten.co.jp/auc-motorcycle/ue-wf06/"
+  },
+  {
+   "name": "ペットキャリーDX50 ダブルドア（プチリュバン）",
+   "asin": "B00KHQVJDE",
+   "rakuten_item": "https://item.rakuten.co.jp/auc-petitruban/jan-4580206017706/"
+  },
+  {
+   "name": "RADICA コーデュラ ドライブベッドキャリー M（C7001）",
+   "asin": "B0C3M1ZYPD",
+   "rakuten_item": "https://item.rakuten.co.jp/radica/c7001-0202/"
+  },
+  {
+   "name": "カリカリマシーンV2 タイマー式自動給餌器",
+   "asin": null,
+   "rakuten_item": "https://item.rakuten.co.jp/auc-motorcycle/ue-tm-v2"
+  }
+ ],
+ "winter-heyaboshi-best5.mdx": [
+  {
+   "name": "山崎実業 tower 折り畳み室内物干し タワー 1連 2連 スリム 2段",
+   "asin": "B0CCN3YK8K",
+   "rakuten_item": "https://item.rakuten.co.jp/alamode/3605-8910/"
+  },
+  {
+   "name": "エカンズ ステンレス 伸縮式多機能布団干し 物干しスタンド ダブルバータイプ EX-701W EX-700W",
+   "asin": "B00MTHU8VS",
+   "rakuten_item": "https://item.rakuten.co.jp/sanesufitting/sssf-0003/"
+  },
+  {
+   "name": "アイリスオーヤマ 除湿機 コンプレッサー式 衣類乾燥除湿機 IJC-R65 6.5L",
+   "asin": "B0DXQ1Z3J2",
+   "rakuten_item": "https://item.rakuten.co.jp/enetroom/530046/"
+  },
+  {
+   "name": "アイリスオーヤマ 窓枠物干し 2段 MW-260NR MW-W260N",
+   "asin": null,
+   "rakuten_item": "https://item.rakuten.co.jp/enetroom/1393290/"
+  },
+  {
+   "name": "アタック抗菌EX 部屋干し用 つめかえ 2,380g×4個セット",
+   "asin": "B0FFN2P323",
+   "rakuten_item": "https://item.rakuten.co.jp/elonline522/4027-000926/"
+  }
+ ],
+ "super-sale-cosme-checklist.mdx": [
+  {
+   "name": "IPSA イプサ ザ・タイムR アクア 200mL 化粧水 薬用化粧水",
+   "asin": "B07V9SRV9M",
+   "rakuten_item": "https://item.rakuten.co.jp/arianakosume/4931449432526/"
+  },
+  {
+   "name": "トゥヴェール バランシングGAローション 100mL プレ化粧水",
+   "asin": "B09M2XFRCF",
+   "rakuten_item": "https://item.rakuten.co.jp/tvert/352/"
+  },
+  {
+   "name": "エリクシール ブライトニング ローション ca つめかえ用 150mL",
+   "asin": null,
+   "rakuten_item": "https://item.rakuten.co.jp/rakuten24/406685/"
+  },
+  {
+   "name": "トゥヴェール ナノエマルジョン 60mL 乳液 セラミド",
+   "asin": "B01LX1FX5B",
+   "rakuten_item": "https://item.rakuten.co.jp/tvert/972273/"
+  },
+  {
+   "name": "キールズ DS RTN リニューイング セラム 30mL 美容液",
+   "asin": null,
+   "rakuten_item": "https://item.rakuten.co.jp/kiehls/ww0124kie/"
+  }
+ ],
+ "amazon-bf-pet-best5.mdx": [
+  {
+   "name": "ヒルズ サイエンス・ダイエット 小型犬用 アダルト ライト チキン 5kg",
+   "asin": "B081MP8HC1",
+   "rakuten_item": "https://item.rakuten.co.jp/hills-pet/52742030777/"
+  },
+  {
+   "name": "ロイヤルカナン FHN インドア 室内で生活する成猫用 4kg",
+   "asin": "B0015U0NB0",
+   "rakuten_item": "https://item.rakuten.co.jp/sweet-pet/77687275/"
+  },
+  {
+   "name": "Figaro(フィガロ) CIAOちゅ〜る まぐろバラエティ 14g×45本",
+   "asin": "B07FG52PYC",
+   "rakuten_item": "https://item.rakuten.co.jp/actonlineshop/acton264351461fda/"
+  },
+  {
+   "name": "デオシート しっかり超吸収 無香消臭 レギュラー 336枚（112枚×3袋）",
+   "asin": "B0BG14G7P3",
+   "rakuten_item": "https://item.rakuten.co.jp/actonlineshop/acton2674cf2efc73/"
+  },
+  {
+   "name": "ライオン ニオイをとる砂 フローラルソープ 5.5L×4袋",
+   "asin": "B086LR5R38",
+   "rakuten_item": "https://item.rakuten.co.jp/hokkaido-kaori/b086lr5r38/"
+  }
+ ],
+ "winter-teare-best5.mdx": [
+  {
+   "name": "シルク100% おやすみ手袋 ハンドケア手袋 日本製",
+   "asin": null,
+   "rakuten_item": "https://item.rakuten.co.jp/tebukuroichiba/10006677/"
+  },
+  {
+   "name": "キュレル 泡ハンドウォッシュ ポンプ 230ml",
+   "asin": null,
+   "rakuten_item": "https://item.rakuten.co.jp/sundrug/4901301257642/"
+  },
+  {
+   "name": "ビオレu 泡ハンドソープ フルーツの香り ポンプ 240ml",
+   "asin": null,
+   "rakuten_item": "https://item.rakuten.co.jp/kusuriaoki-r/4901301416032/"
+  },
+  {
+   "name": "イソップ レスレクション ハンドバーム 75ml",
+   "asin": null,
+   "rakuten_item": "https://item.rakuten.co.jp/cosmediva/9319944030686/"
+  },
+  {
+   "name": "ビューティーワールド 脱いだら、しっとり ハンドマスク 12個セット",
+   "asin": null,
+   "rakuten_item": "https://item.rakuten.co.jp/connectgate/bw-set24537715991683/"
+  }
  ]
 }
