@@ -5,6 +5,6 @@ import mdx from '@astrojs/mdx';
 
 // https://astro.new/config
 export default defineConfig({
-  site: 'https://ripigai.yorujikan-blog.pages.dev',
+  site: 'https://ripigai-zukan.pages.dev',
   integrations: [sitemap(), mdx()],
 });
