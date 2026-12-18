@@ -390,3 +390,6 @@ product-soap-4.jpg
 product-soap-5.jpg
 hero-gomibukuro-bunbetsu-best5.jpg
 hero-kodomo-omochya-gift-best5.jpg
+hero-soap-tsumekae-best5.jpg
+hero-ozoni-osechi-chomiryo-best5.jpg
+hero-pet-danbou-best5.jpg
