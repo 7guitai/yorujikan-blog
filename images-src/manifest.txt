@@ -361,3 +361,6 @@ product-cereal-2.jpg
 product-cereal-3.jpg
 product-cereal-4.jpg
 product-cereal-5.jpg
+hero-pet-winter-clothes-blanket-best5.jpg
+hero-cereal-breakfast-stock-best5.jpg
+hero-baby-winter-outing-clothes-best5.jpg
