@@ -46,8 +46,8 @@ const articleJsonLd = {
   ...(post.data.heroImage
     ? { image: new URL(withBase(post.data.heroImage) as string, Astro.site).toString() }
     : {}),
-  author: { '@type': 'Organization', name: 'リピ買い図鑑' },
-  publisher: { '@type': 'Organization', name: 'リピ買い図鑑' },
+  author: { '@type': 'Organization', name: 'テック図鑑' },
+  publisher: { '@type': 'Organization', name: 'テック図鑑' },
   mainEntityOfPage: pageURL,
 };
 const breadcrumbJsonLd = {
@@ -214,9 +214,9 @@ const related = allPosts
       <div class="author__inner">
         <div class="avatar avatar--lg">↻</div>
         <div>
-          <p class="author__name">リピ買い図鑑編集部</p>
+          <p class="author__name">テック図鑑編集部</p>
           <p class="author__desc">
-            売れ筋の数字（ランキング順位・レビュー件数・単価）をもとに、消耗品・リピート品を比較する個人運営サイトです。体験談ではなく、スペック・価格・購入者レビューの傾向をもとに、よい点も気になる点も含めてまとめています。
+            スペック・価格・購入者レビューの傾向をもとに、ガジェットを比較する個人運営サイトです。体験談ではなく、数字をもとに、よい点も気になる点も含めてまとめています。
           </p>
           <p class="author__desc"><a href={`${base}about/`}>運営者情報 →</a></p>
         </div>

@@ -4,7 +4,7 @@
     "@astrojs/sitemap": "^3.7.6",
     "astro": "^5.18.2"
   },
-  "name": "ripigai-zukan",
+  "name": "tech-zukan",
   "private": true,
   "scripts": {
     "build": "astro build",

@@ -8,11 +8,15 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
 );
 
+const newsPosts = (await getCollection('news', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
+);
+
 const featured = posts[0];
 const restPosts = posts.slice(1);
 
 // カテゴリー（固定5分類＋件数）
-const CATEGORIES = ['食品・飲料', 'コスメ・美容', '日用品・キッチン', 'ペット用品', 'ベビー'];
+const CATEGORIES = ['ワイヤレスイヤホン', 'モバイルバッテリー'];
 const categoryCounts = new Map<string, number>();
 for (const post of posts) {
   categoryCounts.set(post.data.category, (categoryCounts.get(post.data.category) ?? 0) + 1);
@@ -26,14 +30,14 @@ const formatDate = (d: Date) =>
 ---
 
 <Base
-  title="リピ買い図鑑｜売れ筋の数字で選ぶ消耗品・リピート品の比較サイト"
-  description="楽天・Amazonの売れ筋ランキング順位、レビュー件数、単価などの数字をもとに、食品・飲料、コスメ・美容、日用品・キッチン、ペット用品、ベビー用品の消耗品・リピート品を比較するサイト「リピ買い図鑑」です。"
+  title="テック図鑑｜ガジェット比較とAIニュース"
+  description="スペック・価格・レビュー件数などの数字をもとに、ワイヤレスイヤホンやモバイルバッテリーなどのガジェットを比較するサイト「テック図鑑」です。AIニュースもお届けします。"
 >
   <section class="hero">
-    <p class="hero__eyebrow hero-anim">REPIKAI ZUKAN — CONSUMABLES &amp; REPEAT ITEMS GUIDE</p>
-    <h1 class="hero__title hero-anim d1">売れ筋の<em>数字</em>で選ぶ、<br />リピート品の図鑑。</h1>
+    <p class="hero__eyebrow hero-anim">TECH ZUKAN — GADGET COMPARISONS &amp; AI NEWS</p>
+    <h1 class="hero__title hero-anim d1">スペックと<em>数字</em>で選ぶ、<br />ガジェットの図鑑。</h1>
     <p class="hero__lead hero-anim d2">
-      ランキング順位・レビュー件数・単価。感覚ではなく数字をもとに、食品・飲料、コスメ・美容、日用品、ペット用品、ベビー用品の「繰り返し買うもの」を比べる比較メディアです。
+      ランキング順位・レビュー件数・スペック。感覚ではなく数字をもとに、ワイヤレスイヤホンやモバイルバッテリーなどのガジェットを比べる比較メディアです。AIニュースもあわせてお届けします。
     </p>
     <dl class="hero__stats hero-anim d3">
       <div class="hero__stat">
@@ -133,10 +137,43 @@ const formatDate = (d: Date) =>
     )}
   </section>
 
+  {newsPosts.length > 0 && (
+    <section class="sec">
+      <div class="sec-head reveal">
+        <p class="sec-eyebrow">AI News</p>
+        <h2 class="sec-title">AIニュース</h2>
+      </div>
+      <ul class="post-grid">
+        {newsPosts.map((post, i) => (
+          <li class="post-card reveal" style={`transition-delay: ${(i % 2) * 70}ms`}>
+            <a href={`${base}news/${post.id}/`} class="post-card__thumb">
+              {post.data.heroImage ? (
+                <img src={withBase(post.data.heroImage)} alt="" loading="lazy" />
+              ) : (
+                <span class="post-card__thumb-empty">↻</span>
+              )}
+            </a>
+            <div class="post-card__body">
+              <div class="post-card__meta">
+                <span class="cat-label">{post.data.category}</span>
+                <time datetime={post.data.pubDate.toISOString()}>
+                  {formatDate(post.data.pubDate)}
+                </time>
+              </div>
+              <a href={`${base}news/${post.id}/`} class="post-card__title">{post.data.title}</a>
+              <p class="post-card__desc">{post.data.description}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="back"><a href={`${base}news/`}>AIニュース一覧 →</a></p>
+    </section>
+  )}
+
   <section class="sec about-strip reveal">
     <p class="sec-eyebrow">About</p>
     <p class="about-strip__text">
-      リピ買い図鑑は、体験談ではなくスペック・価格・購入者レビューの傾向をもとに、消耗品とリピート品を比較する個人運営サイトです。よい点も気になる点も含めて、数字で正直にまとめています。
+      テック図鑑は、体験談ではなくスペック・価格・購入者レビューの傾向をもとに、ガジェットを比較する個人運営サイトです。AIニュースもあわせてお届けします。よい点も気になる点も含めて、数字で正直にまとめています。
     </p>
     <a class="about-strip__link" href={`${base}about/`}>運営者情報<span aria-hidden="true">→</span></a>
   </section>
@@ -206,6 +243,7 @@ const formatDate = (d: Date) =>
       border-radius: var(--radius);
       padding: 28px 32px; color: #55534e; font-size: 15px; margin: 0;
     }
+    .back { margin-top: 20px; font-size: 14px; }
 
     /* ---------- カテゴリーカード ---------- */
     .cat-grid {

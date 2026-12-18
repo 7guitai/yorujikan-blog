@@ -11,13 +11,12 @@ interface Props {
 }
 
 const { title, description, toc = [] } = Astro.props;
-const siteName = 'リピ買い図鑑｜売れ筋の数字で選ぶ消耗品・リピート品の比較サイト';
+const siteName = 'テック図鑑｜ガジェット比較とAIニュース';
 const pageTitle = title === siteName ? title : `${title}｜${siteName}`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(`${base}ogp.png`, Astro.site);
 
 // グローバルナビ用: カテゴリー（固定5分類）
-const CATEGORIES = ['食品・飲料', 'コスメ・美容', '日用品・キッチン', 'ペット用品', 'ベビー'];
+const CATEGORIES = ['ワイヤレスイヤホン', 'モバイルバッテリー'];
 const navCategories = CATEGORIES;
 
 const hasBreadcrumb = await Astro.slots.has('breadcrumb');
@@ -38,11 +37,9 @@ const hasBreadcrumb = await Astro.slots.has('breadcrumb');
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -58,14 +55,14 @@ const hasBreadcrumb = await Astro.slots.has('breadcrumb');
     <slot name="head" />
     <style is:global>
       /* =========================================================
-         リピ買い図鑑 - デザイン v2（2026-11刷新）
+         テック図鑑 - デザイン v2（2026-12刷新）
          編集デザイン：余白とタイポグラフィを主役に、
          ブランド色は差し色に限定。グラデーションは使わない。
          ========================================================= */
       :root {
-        --main: #e6361f;
-        --main-deep: #bc2a12;
-        --main-tint: #fdf1ed;
+        --main: #2563eb;
+        --main-deep: #1d4ed8;
+        --main-tint: #eef4ff;
         --navy: #16324f;
         --ink: #171e27;
         --text: #262d36;
@@ -98,12 +95,12 @@ const hasBreadcrumb = await Astro.slots.has('breadcrumb');
       a { color: var(--main-deep); text-decoration: none; }
       a:hover { text-decoration: underline; text-underline-offset: 3px; }
       a:focus-visible, button:focus-visible, input:focus-visible {
-        outline: 2px solid rgba(230, 54, 31, .55); outline-offset: 2px;
+        outline: 2px solid rgba(37, 99, 235, .55); outline-offset: 2px;
       }
       img { max-width: 100%; height: auto; vertical-align: bottom; }
       ul, ol { padding-left: 1.5em; }
       button { font: inherit; cursor: pointer; }
-      ::selection { background: #f6d9d2; }
+      ::selection { background: #dbeafe; }
       h1, h2, h3 { font-family: var(--font-head); letter-spacing: .02em; }
 
       .l-container { max-width: var(--container); margin: 0 auto; padding: 0 20px; }
@@ -287,7 +284,7 @@ const hasBreadcrumb = await Astro.slots.has('breadcrumb');
       .box > *:last-child { margin-bottom: 0; }
       .box__title { font-weight: 700; margin-bottom: 12px; }
       .box__label { display: block; font-weight: 700; margin-bottom: 4px; }
-      .box--point { border: 1px solid rgba(230, 54, 31, .4); background: var(--surface); }
+      .box--point { border: 1px solid rgba(37, 99, 235, .4); background: var(--surface); }
       .box--point .box__title { color: var(--main-deep); }
       .box--info { background: #eef3f7; border-left: 3px solid #7d99b4; }
       .box--alert { background: var(--main-tint); border-left: 3px solid var(--main); }
@@ -335,7 +332,7 @@ const hasBreadcrumb = await Astro.slots.has('breadcrumb');
       .compare thead th { background: var(--bg-alt); color: var(--ink); border-bottom: 2px solid var(--line-dark); }
       .compare tbody th { background: #faf9f6; text-align: left; white-space: nowrap; }
       .compare thead th.is-main { background: var(--main-tint); color: var(--main-deep); }
-      .compare td.is-main { background: #fff8f5; }
+      .compare td.is-main { background: #eff6ff; }
       .mark-o { color: var(--main); font-weight: 700; font-size: 1.1em; }
       .mark-t { color: #b07d10; font-weight: 700; }
       .mark-x { color: #a3a3a3; font-weight: 700; }
@@ -664,13 +661,12 @@ const hasBreadcrumb = await Astro.slots.has('breadcrumb');
       }
 
     </style>
-    <meta name="google-site-verification" content="n4sVIMCNLli36HHN4-dtuNoeEnew3wVhhdkAGhvDfZo" />
   </head>
   <body>
     <header class="l-header">
       <div class="l-header__inner l-container">
         <button class="menu-btn" id="menuBtn" aria-label="メニュー" type="button"><span></span><span></span><span></span></button>
-        <a href={base} class="site-logo">リピ買い<span class="logo-accent">図鑑</span><small>売れ筋の数字で選ぶ、消耗品・リピート品の比較サイト</small></a>
+        <a href={base} class="site-logo">テック<span class="logo-accent">図鑑</span><small>ガジェット比較とAIニュース</small></a>
         <button class="search-btn" id="searchBtn" aria-label="検索" type="button">
           <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
@@ -681,6 +677,7 @@ const hasBreadcrumb = await Astro.slots.has('breadcrumb');
           {navCategories.map((category) => (
             <li><a href={`${base}categories/${category}/`}>{category}</a></li>
           ))}
+          <li><a href={`${base}news/`}>AIニュース</a></li>
           <li><a href={`${base}about/`}>運営者情報</a></li>
         </ul>
       </nav>
@@ -712,7 +709,7 @@ const hasBreadcrumb = await Astro.slots.has('breadcrumb');
       <p class="f-disclosure l-container">
         当サイトは、Amazon.co.jpを宣伝しリンクすることによってサイトが紹介料を獲得できる手段を提供することを目的に設定されたアフィリエイトプログラムである、Amazonアソシエイト・プログラムの参加者です。また、楽天アフィリエイト・プログラムにも参加しています。
       </p>
-      <p class="copyright">© 2026 リピ買い図鑑</p>
+      <p class="copyright">© 2026 テック図鑑</p>
     </footer>
 
     <div class="fix-btns">
