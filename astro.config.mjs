@@ -6,5 +6,5 @@ import mdx from '@astrojs/mdx';
 // https://astro.new/config
 export default defineConfig({
   site: 'https://tech-zukan.pages.dev',
-  integrations: [sitemap(), mdx()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/tags/') }), mdx()],
 });

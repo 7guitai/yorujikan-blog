@@ -16,8 +16,8 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 const newsPosts = await getCollection('news', ({ data }) => !data.draft);
 const recent = posts.slice(0, 5);
 
-// カテゴリー（固定5分類＋件数）
-const CATEGORIES = ['ワイヤレスイヤホン', 'モバイルバッテリー'];
+// カテゴリー（固定4分類＋件数）
+const CATEGORIES = ['ワイヤレスイヤホン', 'モバイルバッテリー', 'スマートウォッチ', 'USB-C充電器'];
 const categoryCounts = new Map<string, number>();
 for (const post of posts) {
   categoryCounts.set(post.data.category, (categoryCounts.get(post.data.category) ?? 0) + 1);

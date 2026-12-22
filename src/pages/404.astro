@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<Base
+  title="ページが見つかりません"
+  description="お探しのページは見つかりませんでした。テック図鑑のトップページへお戻りください。"
+  noindex
+>
+  <Fragment slot="breadcrumb">
+    <li><a href={base}>ホーム</a></li>
+    <li aria-current="page">ページが見つかりません</li>
+  </Fragment>
+
+  <div class="notfound">
+    <p class="notfound__code">404</p>
+    <h1 class="notfound__title">ページが見つかりません</h1>
+    <p class="notfound__text">
+      お探しのページは移動したか、削除された可能性があります。URLをお確かめのうえ、トップページからお探しください。
+    </p>
+    <p><a class="notfound__btn" href={base}>トップページへ戻る</a></p>
+  </div>
+
+  <style>
+    .notfound {
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 72px 24px;
+      box-shadow: var(--shadow-s);
+    }
+    .notfound__code {
+      font-family: var(--font-head);
+      font-size: 64px;
+      font-weight: 900;
+      color: var(--main);
+      margin: 0 0 8px;
+      line-height: 1;
+    }
+    .notfound__title {
+      font-family: var(--font-head);
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--ink);
+      margin: 0 0 16px;
+    }
+    .notfound__text {
+      color: #55534e;
+      margin: 0 0 28px;
+    }
+    .notfound__btn {
+      display: inline-block;
+      background: var(--main);
+      color: #fff !important;
+      font-weight: 700;
+      padding: 14px 32px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-s);
+    }
+    .notfound__btn:hover {
+      background: var(--main-deep);
+      text-decoration: none;
+    }
+  </style>
+</Base>

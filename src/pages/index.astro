@@ -15,8 +15,8 @@ const newsPosts = (await getCollection('news', ({ data }) => !data.draft)).sort(
 const featured = posts[0];
 const restPosts = posts.slice(1);
 
-// カテゴリー（固定5分類＋件数）
-const CATEGORIES = ['ワイヤレスイヤホン', 'モバイルバッテリー'];
+// カテゴリー（固定4分類＋件数）
+const CATEGORIES = ['ワイヤレスイヤホン', 'モバイルバッテリー', 'スマートウォッチ', 'USB-C充電器'];
 const categoryCounts = new Map<string, number>();
 for (const post of posts) {
   categoryCounts.set(post.data.category, (categoryCounts.get(post.data.category) ?? 0) + 1);
@@ -30,7 +30,8 @@ const formatDate = (d: Date) =>
 ---
 
 <Base
-  title="テック図鑑｜ガジェット比較とAIニュース"
+  title="テック図鑑"
+  fullTitle="テック図鑑｜ガジェット比較とAIニュース"
   description="スペック・価格・レビュー件数などの数字をもとに、ワイヤレスイヤホンやモバイルバッテリーなどのガジェットを比較するサイト「テック図鑑」です。AIニュースもお届けします。"
 >
   <section class="hero">
