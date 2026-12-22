@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<Base
+  title="ページが見つかりません"
+  description="お探しのページは見つかりませんでした。リピ買い図鑑のトップページから記事をお探しください。"
+  shortTitle
+>
+  <Fragment slot="breadcrumb">
+    <li><a href={base}>ホーム</a></li>
+    <li aria-current="page">ページが見つかりません</li>
+  </Fragment>
+
+  <div class="page-head reveal">
+    <p class="page-eyebrow">404 Not Found</p>
+    <h1>ページが見つかりませんでした</h1>
+    <p class="lead">
+      お探しのページは移動したか、削除された可能性があります。URLをご確認いただくか、トップページから記事をお探しください。
+    </p>
+  </div>
+
+  <p class="back"><a href={base}>← トップページへ戻る</a></p>
+  <style>
+    .page-head {
+      padding: 26px 4px 24px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 30px;
+    }
+    .page-eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: .24em;
+      color: var(--main-deep); margin: 0 0 8px; text-transform: uppercase;
+    }
+    .page-head h1 {
+      font-family: var(--font-head); font-size: 27px; font-weight: 900;
+      color: var(--ink); margin: 0 0 8px; line-height: 1.5;
+    }
+    .lead { color: #55534e; margin: 0; font-size: 15px; }
+    .back { margin-top: 40px; font-size: 14px; }
+    @media (max-width: 700px) {
+      .page-head h1 { font-size: 23px; }
+    }
+  </style>
+</Base>
