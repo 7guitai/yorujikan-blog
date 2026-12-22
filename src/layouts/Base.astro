@@ -343,7 +343,8 @@ const hasBreadcrumb = await Astro.slots.has('breadcrumb');
       .compare { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 14px; line-height: 1.6; }
       .compare th, .compare td { border: 1px solid var(--line); padding: 11px 12px; text-align: center; }
       .compare thead th { background: var(--bg-alt); color: var(--ink); border-bottom: 2px solid var(--line-dark); }
-      .compare tbody th { background: #faf9f6; text-align: left; white-space: nowrap; }
+      .compare tbody th { background: #faf9f6; text-align: left; white-space: nowrap; position: sticky; left: 0; z-index: 1; }
+      .compare thead th:first-child { position: sticky; left: 0; z-index: 1; }
       .compare thead th.is-main { background: var(--main-tint); color: var(--main-deep); }
       .compare td.is-main { background: #eff6ff; }
       .mark-o { color: var(--main); font-weight: 700; font-size: 1.1em; }
@@ -390,6 +391,7 @@ const hasBreadcrumb = await Astro.slots.has('breadcrumb');
       .shop-btn--a { background: #ffa41c; color: #0f1111 !important; }
       .shop-btn--r { background: #bf0000; }
       .shop-btn--y { background: #e60033; }
+      .compare .shop-btn { display: inline-block; min-width: 0; padding: 8px 12px; font-size: 13px; white-space: nowrap; }
 
       /* ---------- FAQ ---------- */
       .faq details { border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px; overflow: hidden; }

@@ -157,7 +157,7 @@ const related = allPosts
       </div>
       {post.data.heroImage && (
         <div class="eyecatch">
-          <img src={withBase(post.data.heroImage)} alt={post.data.title} />
+          <img src={withBase(post.data.heroImage)} alt={post.data.title} width="1200" height="628" loading="eager" fetchpriority="high" />
         </div>
       )}
     </header>
@@ -245,7 +245,7 @@ const related = allPosts
               <a href={`${base}news/${p.id}/`}>
                 <div class={`card-thumb c${(i % 4) + 1}`}>
                   {p.data.heroImage && (
-                    <img src={withBase(p.data.heroImage)} alt="" loading="lazy" />
+                    <img src={withBase(p.data.heroImage)} alt="" loading="lazy" width="640" height="360" />
                   )}
                 </div>
                 <p>{p.data.title}</p>
