@@ -1,0 +1,140 @@
+---
+// 記事カードグリッド + ページ送り（トップページと /page/N/ で共用）
+import type { CollectionEntry } from 'astro:content';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const withBase = (path: string | undefined) => (path && path.startsWith('/') ? `${base}${path.slice(1)}` : path);
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+  currentPage: number;
+  totalPages: number;
+}
+const { posts, currentPage, totalPages } = Astro.props;
+
+const formatDate = (d: Date) =>
+  `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+
+const pageUrl = (p: number) => (p === 1 ? `${base}` : `${base}page/${p}/`);
+const pageNumbers: number[] = Array.from({ length: totalPages }, (_, i) => i + 1);
+---
+
+{posts.length > 0 ? (
+  <ul class="post-grid">
+    {posts.map((post, i) => (
+      <li class="post-card reveal" style={`transition-delay: ${(i % 2) * 70}ms`}>
+        <a href={`${base}blog/${post.id}/`} class="post-card__thumb">
+          {post.data.heroImage ? (
+            <img src={withBase(post.data.heroImage)} alt="" loading="lazy" width="1600" height="900" />
+          ) : (
+            <span class="post-card__thumb-empty">↻</span>
+          )}
+        </a>
+        <div class="post-card__body">
+          <div class="post-card__meta">
+            <span class="cat-label">{post.data.category}</span>
+            <time datetime={post.data.pubDate.toISOString()}>
+              {formatDate(post.data.pubDate)}
+            </time>
+          </div>
+          <a href={`${base}blog/${post.id}/`} class="post-card__title">{post.data.title}</a>
+          <p class="post-card__desc">{post.data.description}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+) : (
+  <p class="empty-note">記事は準備中です。これから順次公開していきます。</p>
+)}
+
+{totalPages > 1 && (
+  <nav class="pagination" aria-label="ページ送り">
+    {currentPage > 1 ? (
+      <a class="pg-btn" href={pageUrl(currentPage - 1)}>← 前へ</a>
+    ) : (
+      <span class="pg-btn pg-btn--disabled">← 前へ</span>
+    )}
+    <span class="pg-numbers">
+      {pageNumbers.map((p) =>
+        p === currentPage ? (
+          <span class="pg-num pg-num--current" aria-current="page">{p}</span>
+        ) : (
+          <a class="pg-num" href={pageUrl(p)}>{p}</a>
+        ),
+      )}
+    </span>
+    {currentPage < totalPages ? (
+      <a class="pg-btn" href={pageUrl(currentPage + 1)}>次へ →</a>
+    ) : (
+      <span class="pg-btn pg-btn--disabled">次へ →</span>
+    )}
+  </nav>
+)}
+
+<style>
+  .post-grid {
+    list-style: none; padding: 0; margin: 0;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px;
+  }
+  .post-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: transform .35s cubic-bezier(.16, .61, .36, 1), box-shadow .35s ease, opacity .8s ease;
+  }
+  .post-card:hover { box-shadow: var(--shadow-m); transform: translateY(-3px); }
+  .post-card__thumb { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg-alt); }
+  .post-card__thumb img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform .6s cubic-bezier(.16, .61, .36, 1);
+  }
+  .post-card:hover .post-card__thumb img { transform: scale(1.04); }
+  .post-card__thumb-empty {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    font-size: 2.2rem; color: rgba(22, 50, 79, .22);
+    background: var(--bg-alt);
+  }
+  .post-card__body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 9px; }
+  .post-card__meta { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text-sub); flex-wrap: wrap; }
+  .post-card__title { font-size: 15.5px; font-weight: 700; line-height: 1.6; color: var(--text); }
+  .post-card__title:hover { color: var(--main-deep); text-decoration: none; }
+  .post-card__desc {
+    margin: 0; font-size: 13px; color: #55534e; line-height: 1.8;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .empty-note {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px 32px; color: #55534e; font-size: 15px; margin: 0;
+  }
+
+  /* ---------- ページ送り ---------- */
+  .pagination {
+    display: flex; align-items: center; justify-content: center; gap: 18px;
+    margin-top: 36px; flex-wrap: wrap;
+  }
+  .pg-btn {
+    display: inline-block; padding: 10px 20px;
+    border: 1px solid var(--line-dark); border-radius: 999px;
+    background: var(--surface); color: var(--text);
+    font-size: 14px; font-weight: 700;
+    transition: border-color .2s ease, color .2s ease;
+  }
+  .pg-btn:hover { border-color: var(--main); color: var(--main-deep); text-decoration: none; }
+  .pg-btn--disabled { color: var(--text-sub); opacity: .55; }
+  .pg-numbers { display: flex; gap: 6px; align-items: center; }
+  .pg-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 36px; height: 36px; padding: 0 6px;
+    border-radius: 8px; color: var(--text);
+    font-size: 14px; font-weight: 700;
+  }
+  .pg-num:hover { background: var(--bg-alt); text-decoration: none; }
+  .pg-num--current { background: var(--navy); color: #fff; }
+
+  @media (max-width: 700px) {
+    .post-grid { grid-template-columns: 1fr; }
+    .empty-note { padding: 22px 18px; }
+    .pagination { gap: 10px; }
+    .pg-btn { padding: 9px 14px; font-size: 13px; }
+  }
+</style>

@@ -1,0 +1,59 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PostGrid from '../../components/PostGrid.astro';
+import { PAGE_SIZE, totalPages, pagePosts } from '../../lib/pagination';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
+  );
+  const pages = totalPages(posts.length);
+  return Array.from({ length: pages - 1 }, (_, i) => {
+    const page = i + 2;
+    return {
+      params: { page: String(page) },
+      props: { page, total: pages, posts: pagePosts(posts, page) },
+    };
+  });
+}
+
+const { page, total, posts } = Astro.props;
+---
+
+<Base
+  title={`最新記事（${page}ページ目）`}
+  description={`リピ買い図鑑の最新記事一覧（${page}ページ目）。楽天・Amazonの売れ筋ランキング順位、レビュー件数、単価などの数字をもとに、消耗品・リピート品を比較します。`}
+>
+  <section class="sec">
+    <div class="sec-head reveal">
+      <p class="sec-eyebrow">Latest</p>
+      <h2 class="sec-title">最新記事（{page}ページ目）</h2>
+    </div>
+    <PostGrid posts={posts} currentPage={page} totalPages={total} />
+    <p class="back-home">
+      <a href={base}>← トップページに戻る</a>
+    </p>
+  </section>
+
+  <style>
+    .sec { margin-top: 52px; }
+    .sec-head { margin-bottom: 22px; }
+    .sec-eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: .24em;
+      color: var(--main-deep); margin: 0 0 6px; text-transform: uppercase;
+    }
+    .sec-title {
+      font-family: var(--font-head);
+      font-size: 24px; font-weight: 900; color: var(--ink);
+      margin: 0; line-height: 1.4;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .sec-title::after {
+      content: ""; flex: 1; height: 1px; background: var(--line);
+    }
+    .back-home { margin-top: 36px; text-align: center; }
+    .back-home a { font-weight: 700; font-size: 14px; color: var(--main-deep); }
+  </style>
+</Base>

@@ -15,6 +15,8 @@ const blog = defineCollection({
     category: z.string(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    /** 終了したセール記事など、検索エンジンに出したくない記事は true */
+    noindex: z.boolean().default(false),
   }),
 });
 

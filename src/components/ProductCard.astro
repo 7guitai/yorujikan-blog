@@ -20,7 +20,7 @@ const amazon = amazonUrl ?? (asin ? `https://www.amazon.co.jp/dp/${asin}?tag=${T
 <aside class="product-card reveal">
   {image && (
     <div class="product-card-media">
-      <img src={image} alt={name} loading="lazy" />
+      <img src={image} alt={name} loading="lazy" width="128" height="128" />
     </div>
   )}
   <div class="product-card-body">

@@ -44,7 +44,7 @@ const formatDate = (d: Date) =>
       <li class="post-card reveal" style={`transition-delay: ${(i % 2) * 70}ms`}>
         <a href={`${base}blog/${post.id}/`} class="post-card__thumb">
           {post.data.heroImage ? (
-            <img src={withBase(post.data.heroImage)} alt="" loading="lazy" />
+            <img src={withBase(post.data.heroImage)} alt="" loading="lazy" width="1600" height="900" />
           ) : (
             <span class="post-card__thumb-empty">↻</span>
           )}

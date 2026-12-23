@@ -122,7 +122,7 @@ const related = allPosts
 
 ---
 
-<Base title={post.data.title} description={post.data.description} toc={sidebarToc} shortTitle>
+<Base title={post.data.title} description={post.data.description} toc={sidebarToc} shortTitle noindex={post.data.noindex}>
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
@@ -157,7 +157,7 @@ const related = allPosts
       </div>
       {post.data.heroImage && (
         <div class="eyecatch">
-          <img src={withBase(post.data.heroImage)} alt={post.data.title} />
+          <img src={withBase(post.data.heroImage)} alt={post.data.title} width="1600" height="900" fetchpriority="high" />
         </div>
       )}
     </header>
@@ -245,7 +245,7 @@ const related = allPosts
               <a href={`${base}blog/${p.id}/`}>
                 <div class={`card-thumb c${(i % 4) + 1}`}>
                   {p.data.heroImage && (
-                    <img src={withBase(p.data.heroImage)} alt="" loading="lazy" />
+                    <img src={withBase(p.data.heroImage)} alt="" loading="lazy" width="1600" height="900" />
                   )}
                 </div>
                 <p>{p.data.title}</p>
