@@ -15,6 +15,11 @@ const NOINDEX_SLUGS = [
   'super-sale-food-case-checklist',
   'super-sale-nichiyohin-case-checklist',
   'super-sale-pet-bulk-best5',
+  'rakuten-daikanshasai-food-stock-best5',
+  'rakuten-daikanshasai-nichiyo-best5',
+  'rakuten-daikanshasai-pet-best5',
+  'rakuten-daikanshasai-cosme-best5',
+  'rakuten-daikanshasai-baby-best5',
 ];
 
 export default defineConfig({
