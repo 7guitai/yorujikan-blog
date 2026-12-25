@@ -10,17 +10,19 @@ interface Props {
   toc?: MarkdownHeading[];
   /** 完全な <title> を指定する場合（トップページのタグライン付きタイトル用） */
   fullTitle?: string;
+  /** 記事ごとのOGP画像（絶対URL）。省略時はサイト共通の ogp.png */
+  ogImage?: string;
+  ogType?: 'website' | 'article';
   /** true の場合 <meta name="robots" content="noindex, follow"> を出力する */
   noindex?: boolean;
 }
 
-const { title, description, toc = [], fullTitle, noindex = false } = Astro.props;
+const { title, description, toc = [], fullTitle, noindex = false, ogImage, ogType = 'website' } = Astro.props;
 const siteName = 'テック図鑑';
-const siteTagline = 'テック図鑑｜ガジェット比較とAIニュース';
 const pageTitle =
   fullTitle ?? (title === siteName ? title : `${title}｜${siteName}`);
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const ogImageURL = new URL(`${base}ogp.png`, Astro.site).toString();
+const ogImageURL = ogImage ?? new URL(`${base}ogp.png`, Astro.site).toString();
 
 // グローバルナビ用: カテゴリー（固定4分類）
 const CATEGORIES = ['ワイヤレスイヤホン', 'モバイルバッテリー', 'スマートウォッチ', 'USB-C充電器'];
@@ -37,18 +39,16 @@ const hasBreadcrumb = await Astro.slots.has('breadcrumb');
     <meta name="google-site-verification" content="n4sVIMCNLli36HHN4-dtuNoeEnew3wVhhdkAGhvDfZo" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'max-image-preview:large'} />
     <link rel="canonical" href={canonicalURL} />
     <meta name="generator" content={Astro.generator} />
     <!-- OGP -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={siteTagline} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={ogImageURL} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
@@ -56,11 +56,15 @@ const hasBreadcrumb = await Astro.slots.has('breadcrumb');
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Webフォントは表示をブロックしないように後から適用する -->
     <link
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
     <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" />
       <style>
         .reveal { opacity: 1 !important; transform: none !important; }
       </style>
@@ -492,6 +496,9 @@ const hasBreadcrumb = await Astro.slots.has('breadcrumb');
       .pn--next span::after { content: " ›"; }
 
       /* ---------- Author / Related ---------- */
+      .faq__item { margin-bottom: 26px; }
+      .faq__item h3 { margin-top: 0; margin-bottom: 10px; }
+      .faq__item p { margin: 0; }
       .section-title {
         font-family: var(--font-head);
         font-size: 20px; font-weight: 900; text-align: left;

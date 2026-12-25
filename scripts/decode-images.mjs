@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -33,3 +33,37 @@ if (!existsSync(srcDir)) {
     console.log(`decoded ${name} -> ${out} (${buf.length} bytes)`);
   }
 }
+
+// アイキャッチ画像（hero-*.jpg）の縮小版WebPを public/images/w<幅>/ に作る。
+// 一覧のサムネイルや記事冒頭で原寸（1600px）のJPEGを読み込ませないため。
+const HERO_WIDTHS = [320, 640, 1200];
+
+async function resizeHeroes() {
+  let sharp;
+  try {
+    sharp = (await import('sharp')).default;
+  } catch {
+    console.log('sharp not available, skipping hero resize (original images are used)');
+    return;
+  }
+  const heroes = readdirSync(outImages).filter((name) => /^hero-.+\.jpg$/.test(name));
+  for (const width of HERO_WIDTHS) mkdirSync(join(outImages, `w${width}`), { recursive: true });
+
+  let made = 0;
+  for (const name of heroes) {
+    const source = join(outImages, name);
+    for (const width of HERO_WIDTHS) {
+      const out = join(outImages, `w${width}`, name.replace(/\.jpg$/, '.webp'));
+      if (existsSync(out) && statSync(out).mtimeMs >= statSync(source).mtimeMs) continue;
+      try {
+        await sharp(source).resize({ width, withoutEnlargement: true }).webp({ quality: 76 }).toFile(out);
+        made += 1;
+      } catch (error) {
+        console.warn(`resize failed: ${name} (${width}px): ${error.message}`);
+      }
+    }
+  }
+  console.log(`resized ${heroes.length} hero images (${made} files written)`);
+}
+
+await resizeHeroes();

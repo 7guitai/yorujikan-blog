@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { heroSrcset, resized } from '../../lib/images';
+import { relatedPosts } from '../../lib/related';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const withBase = (path: string | undefined) => (path && path.startsWith('/') ? `${base}${path.slice(1)}` : path);
 
@@ -31,11 +33,17 @@ for (const h of headings) {
     tocItems[tocItems.length - 1].children.push({ text: h.text, slug: h.slug });
   }
 }
+if (post.data.faq) {
+  tocItems.push({ text: 'よくある質問', slug: 'faq', children: [] });
+}
 // サイドバー目次用（h2のみ、Base経由でSidebarへ）
 const sidebarToc = headings.filter((h) => h.depth === 2);
 
 // 構造化データ
 const pageURL = new URL(Astro.url.pathname, Astro.site).toString();
+const heroURL = post.data.heroImage
+  ? new URL(withBase(post.data.heroImage) as string, Astro.site).toString()
+  : undefined;
 const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -43,9 +51,7 @@ const articleJsonLd = {
   description: post.data.description,
   datePublished: post.data.pubDate.toISOString(),
   dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
-  ...(post.data.heroImage
-    ? { image: new URL(withBase(post.data.heroImage) as string, Astro.site).toString() }
-    : {}),
+  ...(heroURL ? { image: heroURL } : {}),
   author: { '@type': 'Organization', name: 'テック図鑑' },
   publisher: {
     '@type': 'Organization',
@@ -104,25 +110,11 @@ const prevPost = myIndex > 0 ? byDateAsc[myIndex - 1] : null;
 const nextPost =
   myIndex >= 0 && myIndex < byDateAsc.length - 1 ? byDateAsc[myIndex + 1] : null;
 
-// 関連記事: タグが重なる記事を優先し、次に新しい順で最大4件
-const myTags = new Set(post.data.tags);
-const related = allPosts
-  .filter((p) => p.id !== post.id)
-  .map((p) => ({
-    post: p,
-    score: p.data.tags.filter((t) => myTags.has(t)).length,
-  }))
-  .sort(
-    (a, b) =>
-      b.score - a.score ||
-      b.post.data.pubDate.getTime() - a.post.data.pubDate.getTime(),
-  )
-  .slice(0, 4)
-  .map(({ post: p }) => p);
+const related = relatedPosts(post, allPosts, 4);
 
 ---
 
-<Base title={post.data.title} description={post.data.description} toc={sidebarToc}>
+<Base title={post.data.title} description={post.data.description} toc={sidebarToc} ogImage={heroURL} ogType="article">
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
@@ -157,7 +149,15 @@ const related = allPosts
       </div>
       {post.data.heroImage && (
         <div class="eyecatch">
-          <img src={withBase(post.data.heroImage)} alt={post.data.title} width="1200" height="628" loading="eager" fetchpriority="high" />
+          <img
+            src={withBase(resized(post.data.heroImage, 1200))}
+            srcset={heroSrcset(post.data.heroImage, base)}
+            sizes="(max-width: 960px) 100vw, 800px"
+            alt={post.data.title}
+            width="1600"
+            height="900"
+            fetchpriority="high"
+          />
         </div>
       )}
     </header>
@@ -187,6 +187,18 @@ const related = allPosts
       )}
 
       <Content />
+
+      {post.data.faq && (
+        <section class="faq">
+          <h2 id="faq">よくある質問</h2>
+          {post.data.faq.map(({ q, a }) => (
+            <div class="faq__item">
+              <h3>{q}</h3>
+              <p>{a}</p>
+            </div>
+          ))}
+        </section>
+      )}
     </div>
 
     <div class="share">
@@ -245,7 +257,7 @@ const related = allPosts
               <a href={`${base}news/${p.id}/`}>
                 <div class={`card-thumb c${(i % 4) + 1}`}>
                   {p.data.heroImage && (
-                    <img src={withBase(p.data.heroImage)} alt="" loading="lazy" width="640" height="360" />
+                    <img src={withBase(resized(p.data.heroImage, 640))} alt="" loading="lazy" width="640" height="360" />
                   )}
                 </div>
                 <p>{p.data.title}</p>

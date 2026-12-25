@@ -2,7 +2,8 @@
   "dependencies": {
     "@astrojs/mdx": "^4.3.14",
     "@astrojs/sitemap": "^3.7.6",
-    "astro": "^5.18.2"
+    "astro": "^5.18.2",
+    "sharp": "0.34.5"
   },
   "name": "tech-zukan",
   "private": true,

@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import type { MarkdownHeading } from 'astro';
+import { resized } from '../lib/images';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const withBase = (path: string | undefined) => (path && path.startsWith('/') ? `${base}${path.slice(1)}` : path);
 
@@ -26,12 +27,6 @@ const categories = CATEGORIES.map(
   (category) => [category, categoryCounts.get(category) ?? 0] as [string, number],
 );
 
-// 検索サジェスト用インデックス（全記事タイトル＋URL）
-const searchIndex = posts.map((post) => ({
-  title: post.data.title,
-  url: `${base}blog/${post.id}/`,
-}));
-
 const sideToc = toc.filter((h) => h.depth === 2);
 ---
 
@@ -42,6 +37,7 @@ const sideToc = toc.filter((h) => h.depth === 2);
         <input
           type="search"
           id="searchInput"
+          data-index={`${base}search-index.json`}
           placeholder="記事を検索"
           autocomplete="off"
           aria-label="記事を検索"
@@ -52,7 +48,6 @@ const sideToc = toc.filter((h) => h.depth === 2);
       </form>
       <ul class="search-suggest" id="searchSuggest"></ul>
     </div>
-    <script type="application/json" id="search-index" is:inline set:html={JSON.stringify(searchIndex)} />
   </div>
 
   <div class="widget">
@@ -75,7 +70,7 @@ const sideToc = toc.filter((h) => h.depth === 2);
           <a href={`${base}blog/${post.id}/`}>
             <div class={`side-thumb c${(i % 4) + 1}`}>
               {post.data.heroImage && (
-                <img src={withBase(post.data.heroImage)} alt="" loading="lazy" />
+                <img src={withBase(resized(post.data.heroImage, 320))} alt="" loading="lazy" width="320" height="180" />
               )}
             </div>
             <p>{post.data.title}</p>
