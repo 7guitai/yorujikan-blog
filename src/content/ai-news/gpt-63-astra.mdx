@@ -1,20 +1,28 @@
 ---
-title: "GPT-6.3 Astra とは｜音声・動画を直接理解するOpenAIの新フラッグシップ。料金は据え置き"
-description: "OpenAIが2026年12月11日に発表した新フラッグシップ「GPT-6.3 Astra」を解説。音声・動画の直接理解、最大24時間のパーシステントモード、Terminal-Bench 4.1で67.3%、API料金はGPT-6.2から据え置き。"
+title: "GPT-6.3 Astraとは？使い方・料金・無料プランで使えるかを解説"
+description: "OpenAIの新モデル「GPT-6.3 Astra」の使い方と料金を解説。使えるのは有料プランで、ChatGPTではWorkかCodexから選びます。GPT-6.2との違い、パーシステントモード、API料金もまとめます。"
 pubDate: 2026-12-18
+updatedDate: 2026-12-25
 category: "AIニュース"
 tags: ["GPT-6.3 Astra", "OpenAI", "ChatGPT", "AIニュース", "API"]
 draft: false
 heroImage: "/images/hero-gpt-63-astra.jpg"
+faq:
+  - q: "GPT-6.3 Astraは無料で使えますか？"
+    a: "ChatGPTの無料プランは対象外です。公式発表では、Plus・Pro・Business・Edu・Enterpriseが提供先とされています。"
+  - q: "ChatGPTのモデル一覧に表示されません。"
+    a: "提供は段階的に進んでいます。また、通常のチャットではなくWorkかCodexで選ぶ仕組みと報じられているため、Workのモデル選択欄を確認してください。"
+  - q: "GPT-6.2 Astraから値上げされましたか？"
+    a: "API料金は据え置きです。100万トークンあたり入力$8、キャッシュ入力$0.40、出力$40です。"
+  - q: "パーシステントモードとは何ですか？"
+    a: "1つの依頼に最大24時間かけて取り組むモードです。CodexとResponses APIで使えます。"
 ---
 
 OpenAIは2026年12月11日（日本時間12月12日）、新フラッグシップモデル「GPT-6.3 Astra」を発表しました。GPT-6.2 Astraの後継で、コーディング・ビジュアルデザイン・専門業務の最前線をうたうモデルです。
 
 最大の新しさは、音声と動画を「直接」理解できるようになったことと、1つのリクエストに最大24時間かけて取り組む「パーシステントモード」の搭載です。
 
-この記事では、OpenAIの公式発表をもとに、GPT-6.3 Astraの仕様・料金・使える場所・注意点を解説します。
-
-出典：OpenAI「Introducing GPT-6.3 Astra」（2026年12月11日公開）。
+この記事では、OpenAIの公式発表をもとに、使えるプランと使い方、GPT-6.2との違い、料金、注意点を解説します。
 
 ## 要点まとめ
 
@@ -23,6 +31,45 @@ OpenAIは2026年12月11日（日本時間12月12日）、新フラッグシッ�
 - **ベンチマークとコスト**：Terminal-Bench 4.1で67.3%（Claude Fable 5.2は65.8%、Gemini 4 Neonは61.2%）、タスクあたりコストは$4.40でFable 5.2の$49.98の約10分の1です（いずれもOpenAI発表の数値で、第三者検証は未確認です）。
 - **料金は6.2から据え置き**：APIは入力$8／キャッシュ入力$0.40／出力$40（100万トークンあたり）。ChatGPT Plus・Pro・BusinessユーザーはGPT-6.2比で使用量が3倍に増加します。
 - **スペック**：コンテキストウィンドウ1,050,000トークン、最大出力128,000トークン、知識カットオフ2026年5月18日です。
+
+## 無料で使える？プラン別の対応
+
+| プラン | GPT-6.3 Astra | 補足 |
+| --- | --- | --- |
+| Free・Go | 対象外 | 公式発表の提供先に含まれていません |
+| Plus・Pro・Business | 使える | 使用量はGPT-6.2 Astraの3倍 |
+| Edu・Enterprise | 使える | 使用量3倍の対象には含まれていません |
+| API | 使える | モデルIDは`gpt-6.3-astra` |
+
+提供は段階的に進んでいるため、対象プランでもすぐに表示されない場合があります。
+
+## 使い方
+
+### ChatGPTで使う
+
+海外メディアのNotebookcheckは、OpenAIのヘルプページをもとに、Plusプランでは**通常のチャットのモデル選択には表示されず、「Work」か「Codex」で選ぶ**と伝えています。見つからない場合は、Workを開いてモデルの選択欄を確認してください。
+
+録音や動画を分析するときは、ファイルを追加して「この会議の決定事項をまとめて」「打球の瞬間を教えて」のように質問します。
+
+### パーシステントモードを使う
+
+Codexの設定で有効にします。長時間動くぶん使用量の減りも早いため、まず小さな作業で試すのが安全です。
+
+### APIで使う
+
+モデルIDに`gpt-6.3-astra`を指定します。音声と動画の理解は、Responses APIとAgents APIで使えます。
+
+## GPT-6.2 Astraとの違い
+
+| 項目 | GPT-6.2 Astra | GPT-6.3 Astra |
+| --- | --- | --- |
+| 音声・動画 | 文字起こしや静止画に変換して処理 | 直接理解できる |
+| 長時間の作業 | 最大努力設定まで | パーシステントモードで最大24時間 |
+| 数学研究問題の正答率 | 記載なし | 最大努力67.3%、パーシステントモード78.5% |
+| Plus・Pro・Businessの使用量 | 基準 | 3倍 |
+| API料金 | 入力$8・出力$40 | 同じ |
+
+※OpenAIの発表をもとに整理。API料金は100万トークンあたりです。
 
 ## スペック一覧
 
@@ -68,13 +115,23 @@ OpenAIの発表ページに掲載された比較表では、GPT-6.3 Astraは9項
 
 APIの料金はGPT-6.2 Astraから据え置きで、100万トークンあたり入力$8、キャッシュ入力$0.40、出力$40です。ChatGPTのPlus・Pro・Businessユーザーは、GPT-6.2比で使用量が3倍に増えています。APIの提供速度も標準・高速モードともに25%向上したとされています。
 
-無料プランについての言及は発表になく、ChatGPTでの利用対象はPlus・Pro・Business・Edu・Enterpriseユーザーと案内されています。
+APIの費用は、使ったトークンの量で決まります。
+
+| 使い方の例 | 計算 | 料金 |
+| --- | --- | --- |
+| 1万トークンを読み、2,000トークンで回答 | $0.08＋$0.08 | $0.16 |
+| 10万トークンを読み、5,000トークンで回答 | $0.80＋$0.20 | $1.00 |
 
 ## 注意点
 
 - **ベンチマークはOpenAI発表の数値です**。第三者による検証は確認できておらず、自社に有利な条件で選ばれた指標である可能性があります。参考程度に見るのが無難です。
 - **安全性の評価**：OpenAIのPreparedness Frameworkで、サイバーセキュリティはCritical、生物・化学・自己改善はHighと、6.2と同じ閾値です。システムカードも同日公開されています。
 - **展開は順次**です。ChatGPTとCodexで同日から展開が始まっていますが、すぐ表示されない場合があります。
+
+## あわせて読みたい
+
+- [Gemini Live Duplex 1とは？会話に割り込めるGoogleの音声AI](/news/gemini-live-duplex-1/)
+- [Muse Video 2の使い方と料金](/news/muse-video-2/)：Metaの音声付き動画生成AI
 
 ## まとめ
 
@@ -86,5 +143,6 @@ GPT-6.3 Astraは、音声・動画を直接理解できるようになり、最�
 
 出典：
 
-- OpenAI「Introducing GPT-6.3 Astra」（2026年12月11日）https://openai.com/index/introducing-gpt-6-3-astra/
-- OpenAI開発者向けモデルページ https://developers.openai.com/api/docs/models/gpt-6.3-astra
+- [OpenAI「Introducing GPT-6.3 Astra」（2026年12月11日）](https://openai.com/index/introducing-gpt-6-3-astra/)
+- [OpenAI開発者向けモデルページ](https://developers.openai.com/api/docs/models/gpt-6.3-astra)
+- [Notebookcheck「GPT-6.3 Astra in ChatGPT Plus」](https://notebookcheck.net/GPT-6-3-Astra-in-ChatGPT-Plus-3x-the-usage-but-only-in-Work.1475738.0.html)（ChatGPTでの選び方）

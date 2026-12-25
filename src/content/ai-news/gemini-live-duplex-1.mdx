@@ -1,18 +1,26 @@
 ---
-title: "Gemini Live Duplex 1 とは｜話の途中で割り込めるGoogle初のフルデュプレックス音声AI"
-description: "Googleが2026年12月16日に発表した「Gemini Live 1」と「Gemini Live Duplex 1」を解説。話しながら相づち・割り込みができる全二重モデル、Speech-to-Speech Indexで1位、キャッシュ95%割引。"
+title: "Gemini Live Duplex 1とは？使い方・料金・日本語対応を解説"
+description: "会話の途中で割り込めるGoogleの音声AI「Gemini Live Duplex 1」を解説。料金は音声1分$0.09で、無料枠もあります。使い方、日本語対応、Gemini Live 1との違いと選び方をまとめます。"
 pubDate: 2026-12-18
+updatedDate: 2026-12-25
 category: "AIニュース"
 tags: ["Gemini Live", "Google", "音声AI", "AIニュース", "Gemini"]
 draft: false
 heroImage: "/images/hero-gemini-live-duplex-1.jpg"
+faq:
+  - q: "Gemini Live Duplex 1は日本語で使えますか？"
+    a: "主に英語向けに作られたモデルで、英語以外では性能や声の品質が変わる可能性があります。日本語で使うなら、70以上の言語に対応するGemini Live 1が向いています。"
+  - q: "無料で使えますか？"
+    a: "無料枠があります。Duplex 1の無料枠は同時1接続・1日5回までです。無料枠で入力した内容はGoogleのサービス改善に使われます。"
+  - q: "スマートフォンのGeminiアプリで使えますか？"
+    a: "Geminiアプリで順次使えるようになっているのはGemini Live 1です。Duplex 1はGoogle AI StudioかLive Interactions APIで使います。"
+  - q: "10分話すといくらかかりますか？"
+    a: "有料枠のDuplex 1で音声だけなら約$0.90、映像も使うと約$1.05です。"
 ---
 
 Googleは2026年12月16日、リアルタイム会話モデル「Gemini Live 1」と「Gemini Live Duplex 1」を発表しました。どちらもGemini 4 Liveを基盤とするモデルですが、Duplex 1はGoogle初の「フルデュプレックス（全二重）」モデルで、話す番を待つのではなく、会話の途中で相づちを打ったり割り込んだりできるのが特徴です。
 
-この記事では、Google DeepMindの公式ブログをもとに、2つのモデルの違い・仕組み・料金・注意点を解説します。
-
-出典：Google公式ブログ「Gemini Live 1 and Gemini Live Duplex 1」（2026年12月16日公開、Google DeepMind・Slav Petrov氏／Tara Sainath氏）。
+この記事では、Googleの公式ブログと開発者向け資料をもとに、使い方・料金・日本語対応と、2つのモデルの選び方を解説します。
 
 ## 要点まとめ
 
@@ -20,7 +28,8 @@ Googleは2026年12月16日、リアルタイム会話モデル「Gemini Live 1�
 - **話しながら「見続ける」**：Duplex 1は自分が話している間もカメラ・画面を見続けます。スケッチが描かれる過程をリアルタイムで追って推測を更新するデモが紹介されています。
 - **ベンチマーク**：Artificial AnalysisのSpeech-to-Speech IndexでDuplex 1が全体1位、Live 1が3位に。Full-Duplex-Bench v1.5ではDuplex 1が平均88.4%で首位です（いずれもGoogle発表の数値）。
 - **2モデルの役割分担**：Live 1は70以上の言語・2000以上の声に対応する本番用。Duplex 1は主に英語に最適化されたリアルタイム・コラボレーターです。
-- **料金面の改善**：両モデルとも暗黙のコンテキストキャッシュに対応し、キャッシュ済み入力トークンが95%割引になります。
+- **料金**：Duplex 1は音声1分あたり$0.09の時間課金です。Google AI Studioと無料枠でも試せます。
+- **日本語で使うならLive 1**：Duplex 1は主に英語向けで、日本語では性能や声の品質が変わる可能性があります。
 
 ## 2モデルの違い
 
@@ -30,8 +39,33 @@ Googleは2026年12月16日、リアルタイム会話モデル「Gemini Live 1�
 | 対応言語 | 70以上の言語 | 主に英語に最適化 |
 | 対応する声 | 2000以上 | 2000以上 |
 | 会話の進め方 | ターン制に近い自然な会話 | 話しながら相づち・割り込みが可能 |
+| 料金（有料枠の音声） | 入力$0.005/分・出力$0.018/分 | $0.09/分（入出力込み） |
 | 強み | 多言語タスク完了・音声品質・価格最適化 | リアルタイムのコラボレーション |
 | 使える場所 | Google AI Studio、Live Interactions API、GeminiアプリのGemini Live | Google AI Studio、Live Interactions API |
+
+### どちらを選ぶ？
+
+- **日本語で話したい、スマートフォンで使いたい人**：Gemini Live 1。モバイル版のGeminiアプリで順次使えるようになっています。
+- **英会話のように、相づちや割り込みのある会話を試したい人**：Gemini Live Duplex 1。Google AI Studioから試せます。
+- **音声サービスを開発する人**：多言語対応と費用を重視するならLive 1、会話のテンポを重視するならDuplex 1が候補です。
+
+## 使い方
+
+### Google AI StudioでDuplex 1を試す
+
+1. Google AI Studioを開き、Googleアカウントでログインする
+2. モデルに「Gemini Live Duplex 1」（`gemini-live-duplex-1`）を選ぶ
+3. マイクの使用を許可して話しかける。映像も見せる場合はカメラや画面共有を許可する
+
+スピーカーの音をマイクが拾わないよう、イヤホンを使うと会話が安定しやすくなります。イヤホンを選ぶときは[1万円以下のワイヤレスイヤホン5機種の比較](/blog/wireless-earbuds-under-10000-best5/)も参考にしてください。
+
+### Geminiアプリで使えるのはLive 1
+
+スマートフォンのGeminiアプリに搭載されるのはGemini Live 1です。Duplex 1をアプリで使えるという案内はありません（2026年12月25日時点）。
+
+### APIで使う
+
+Duplex 1はLive Interactions APIから、WebRTCまたはWebSocketで接続します。Googleが勧めているのはWebRTCです。接続している時間に料金がかかるため、会話が終わったらセッションを閉じる処理を忘れないようにしてください。
 
 ## フルデュプレックスとは：ターン制からの脱却
 
@@ -53,9 +87,21 @@ Google発表のベンチマーク結果は次の通りです。
 
 ## 料金の仕組み
 
-両モデルとも暗黙のコンテキストキャッシュに対応し、キャッシュ済み入力トークンが95%割引になります。長時間の音声エージェント運用のコストを下げる狙いです。
+2つのモデルは課金の方法が違います。Duplex 1は**つないでいる時間**、Live 1は**やり取りした量（トークン）**で決まります。
 
-具体的な金額は公式ブログに記載がなく、Gemini APIの料金ページでの確認が必要です。記事執筆時点では金額を断定せず、キャッシュ95%割引というブログ記載の事実のみを記載しています。
+| 項目 | Gemini Live 1 | Gemini Live Duplex 1 |
+| --- | --- | --- |
+| 音声 | 入力$0.005/分、出力$0.018/分 | $0.09/分（入出力込み） |
+| 映像を加えた場合 | 映像入力 約$0.015/分を追加 | 合計$0.105/分 |
+| 待機中 | 記載なし | $0.02/分 |
+| 考える処理（テキスト） | 入力$0.75、出力$4.50（100万トークンあたり） | 入力$1.50、出力$7.50（100万トークンあたり） |
+| 無料枠 | あり | あり（同時1接続・1日5回まで） |
+
+Duplex 1で10分間、音声だけで会話すると約$0.90です。黙っている間も接続中は時間に含まれます。
+
+両モデルともキャッシュ済みの入力トークンは95%割引になります。無料枠に入力した内容はGoogleのサービス改善に使われるため、個人情報や社外秘の内容は入れないでください。
+
+※料金は2026年12月25日にGoogleの料金ページで確認した値です。
 
 ## 利用できる場所
 
@@ -63,9 +109,14 @@ Google発表のベンチマーク結果は次の通りです。
 
 ## 注意点
 
-- **Duplex 1は英語中心に最適化**されています。日本語での性能はLive 1ほど保証されていないため、日本語での利用はLive 1が向いています。
+- **Duplex 1は英語中心に最適化**されています。公式のモデルカードでも、英語以外では性能や声の品質が変わる可能性があると説明されています。日本語での利用は、70以上の言語に対応するLive 1が向いています。
 - **安全性**：全音声ストリームにSynthIDの透かしが付与され、AI生成の音声であることが分かる仕組みになっています。モデルカード（Gemini Live Duplex 1／Gemini Live 1）はDeepMindサイトで公開されています。
 - **ベンチマークはGoogle発表の数値です**。第三者による検証は確認できていないため、参考程度に見るのが無難です。
+
+## あわせて読みたい
+
+- [GPT-6.3 Astraとは？音声・動画を直接理解するOpenAIの新モデル](/news/gpt-63-astra/)
+- [Muse Video 2の使い方と料金](/news/muse-video-2/)：Metaの音声付き動画生成AI
 
 ## まとめ
 
@@ -77,4 +128,8 @@ Gemini Live Duplex 1は、話す番を待たずに相づちや割り込みがで
 
 出典：
 
-- Google公式ブログ「Gemini Live 1 and Gemini Live Duplex 1」（2026年12月16日）https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/
+- [Google公式ブログ「Gemini Live 1 and Gemini Live Duplex 1」（2026年12月16日）](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/)
+- [同ブログの日本語版](https://blog.google/intl/ja-jp/company-news/technology/gemini-live-duplex-1/)
+- [Gemini APIの料金ページ](https://aistudio.google.com/docs/pricing)
+- [Gemini Live Duplex 1の開発者向けガイド](https://aistudio.google.com/docs/live-api/duplex)
+- [Gemini Live Duplex 1のモデルカード](https://deepmind.google/models/model-cards/gemini-live-duplex-1/)
