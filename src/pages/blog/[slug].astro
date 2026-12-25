@@ -52,7 +52,11 @@ const articleJsonLd = {
   datePublished: post.data.pubDate.toISOString(),
   dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
   ...(heroURL ? { image: heroURL } : {}),
-  author: { '@type': 'Organization', name: 'テック図鑑' },
+  author: {
+    '@type': 'Organization',
+    name: 'テック図鑑編集部',
+    url: new URL(`${base}about/`, Astro.site).toString(),
+  },
   publisher: {
     '@type': 'Organization',
     name: 'テック図鑑',
