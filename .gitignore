@@ -4,6 +4,7 @@ dist/
 
 # generated at build time by scripts/decode-images.mjs
 public/images/*.jpg
+public/images/w*/
 public/ogp.png
 dist/
 node_modules/

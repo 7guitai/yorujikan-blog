@@ -1,7 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { resized } from '../lib/images';
 import PostGrid from '../components/PostGrid.astro';
+import PickupList from '../components/PickupList.astro';
+import { pickupPosts } from '../lib/pickup';
 import { PAGE_SIZE, totalPages } from '../lib/pagination';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const withBase = (path: string | undefined) => (path && path.startsWith('/') ? `${base}${path.slice(1)}` : path);
@@ -27,12 +30,25 @@ const categories = CATEGORIES.map(
 
 const formatDate = (d: Date) =>
   `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+
+// 検索結果に表示されるサイト名をGoogleに伝える構造化データ
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'リピ買い図鑑',
+  url: new URL(base, Astro.site).toString(),
+};
 ---
 
 <Base
-  title="リピ買い図鑑｜売れ筋の数字で選ぶ消耗品・リピート品の比較サイト"
+  title="リピ買い図鑑"
+  fullTitle="リピ買い図鑑｜売れ筋の数字で選ぶ消耗品・リピート品の比較サイト"
   description="楽天・Amazonの売れ筋ランキング順位、レビュー件数、単価などの数字をもとに、食品・飲料、コスメ・美容、日用品・キッチン、ペット用品、ベビー用品の消耗品・リピート品を比較するサイト「リピ買い図鑑」です。"
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(websiteJsonLd)} />
+  </Fragment>
+
   <section class="hero">
     <p class="hero__eyebrow hero-anim">REPIKAI ZUKAN — CONSUMABLES &amp; REPEAT ITEMS GUIDE</p>
     <h1 class="hero__title hero-anim d1">売れ筋の<em>数字</em>で選ぶ、<br />リピート品の図鑑。</h1>
@@ -73,6 +89,14 @@ const formatDate = (d: Date) =>
     </ul>
   </section>
 
+  <section class="sec">
+    <div class="sec-head reveal">
+      <p class="sec-eyebrow">Pickup</p>
+      <h2 class="sec-title">まず読みたい比較記事</h2>
+    </div>
+    <PickupList posts={pickupPosts(posts, 8)} />
+  </section>
+
   {featured && (
     <section class="sec">
       <div class="sec-head reveal">
@@ -82,7 +106,7 @@ const formatDate = (d: Date) =>
       <a class="featured-card reveal" href={`${base}blog/${featured.id}/`}>
         <span class="featured-thumb">
           {featured.data.heroImage ? (
-            <img src={withBase(featured.data.heroImage)} alt="" width="1600" height="900" fetchpriority="high" />
+            <img src={withBase(resized(featured.data.heroImage, 1200))} alt="" width="1200" height="675" fetchpriority="high" />
           ) : (
             <span class="featured-thumb-empty">↻</span>
           )}

@@ -1,0 +1,49 @@
+---
+// 「まず読みたい比較記事」：固定表示の記事リスト（トップページ・カテゴリーページ共用）
+import type { CollectionEntry } from 'astro:content';
+import { resized } from '../lib/images';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const withBase = (path: string | undefined) => (path && path.startsWith('/') ? `${base}${path.slice(1)}` : path);
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+}
+const { posts } = Astro.props;
+---
+
+<ul class="pickup">
+  {posts.map((post) => (
+    <li>
+      <a href={`${base}blog/${post.id}/`}>
+        <span class="pickup__thumb">
+          {post.data.heroImage && (
+            <img src={withBase(resized(post.data.heroImage, 320))} alt="" loading="lazy" width="320" height="180" />
+          )}
+        </span>
+        <span class="pickup__title">{post.data.title}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .pickup {
+    list-style: none; padding: 0; margin: 0;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 22px;
+  }
+  .pickup a {
+    display: flex; align-items: center; gap: 14px; height: 100%;
+    padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-s);
+    background: var(--surface); color: var(--text);
+  }
+  .pickup a:hover { color: var(--main-deep); text-decoration: none; }
+  .pickup__thumb {
+    flex: 0 0 104px; aspect-ratio: 16 / 9; overflow: hidden;
+    border-radius: 8px; background: var(--bg-alt);
+  }
+  .pickup__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pickup__title { font-size: 14px; font-weight: 700; line-height: 1.55; }
+  @media (max-width: 700px) {
+    .pickup { grid-template-columns: 1fr; }
+  }
+</style>

@@ -255,6 +255,7 @@ product-bodycream-2.jpg
 product-bodycream-3.jpg
 product-bodycream-4.jpg
 product-petwinter-2.jpg
+product-petwinter-3.jpg
 product-babyout-1.jpg
 product-babyout-2.jpg
 product-babyout-3.jpg

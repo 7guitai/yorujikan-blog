@@ -117,31 +117,47 @@
   /* ---------- 検索サジェスト（全記事タイトル対象） ---------- */
   var searchForm = document.getElementById('searchForm');
   var suggest = document.getElementById('searchSuggest');
-  var indexEl = document.getElementById('search-index');
   var index = [];
-  if (indexEl) {
-    try { index = JSON.parse(indexEl.textContent || '[]'); } catch (e) { index = []; }
+  var indexRequested = false;
+  function loadIndex() {
+    if (indexRequested || !searchInput.dataset.index) return;
+    indexRequested = true;
+    fetch(searchInput.dataset.index)
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (items) {
+        index = items;
+        updateSuggest();
+      })
+      .catch(function () { indexRequested = false; });
   }
   function closeSuggest() {
     if (suggest) { suggest.classList.remove('is-open'); suggest.innerHTML = ''; }
   }
+  function updateSuggest() {
+    var q = searchInput.value.trim();
+    if (!q) { closeSuggest(); return; }
+    var hits = index.filter(function (item) {
+      return item.title.toLowerCase().indexOf(q.toLowerCase()) !== -1;
+    }).slice(0, 8);
+    if (!hits.length) { closeSuggest(); return; }
+    suggest.innerHTML = hits.map(function (item) {
+      var a = document.createElement('a');
+      a.href = item.url;
+      a.textContent = item.title;
+      var li = document.createElement('li');
+      li.appendChild(a);
+      return li.outerHTML;
+    }).join('');
+    suggest.classList.add('is-open');
+  }
   if (searchInput && suggest) {
+    searchInput.addEventListener('focus', loadIndex);
     searchInput.addEventListener('input', function () {
-      var q = searchInput.value.trim();
-      if (!q) { closeSuggest(); return; }
-      var hits = index.filter(function (item) {
-        return item.title.toLowerCase().indexOf(q.toLowerCase()) !== -1;
-      }).slice(0, 8);
-      if (!hits.length) { closeSuggest(); return; }
-      suggest.innerHTML = hits.map(function (item) {
-        var a = document.createElement('a');
-        a.href = item.url;
-        a.textContent = item.title;
-        var li = document.createElement('li');
-        li.appendChild(a);
-        return li.outerHTML;
-      }).join('');
-      suggest.classList.add('is-open');
+      loadIndex();
+      updateSuggest();
     });
     searchInput.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') closeSuggest();

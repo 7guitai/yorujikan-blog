@@ -2,6 +2,10 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
+import { readPostMeta } from './scripts/post-meta.mjs';
+
+const posts = readPostMeta('./src/content/ripigai');
+const postOf = (url) => posts.get(url.match(/\/blog\/([^/]+)\/$/)?.[1] ?? '');
 
 // https://astro.new/config
 // 終了したセール記事（frontmatter noindex: true と連動。次回セール時に外す）
@@ -30,7 +34,10 @@ export default defineConfig({
       // 終了セール記事もサイトマップから除外する（noindex メタと併用）
       filter: (page) =>
         !page.includes('/tags/') &&
-        !NOINDEX_SLUGS.some((slug) => page.includes(`/blog/${slug}/`)),
+        !NOINDEX_SLUGS.some((slug) => page.includes(`/blog/${slug}/`)) &&
+        !postOf(page)?.noindex,
+      // 記事の更新日（updatedDate、なければpubDate）を lastmod として出力する
+      serialize: (item) => ({ ...item, lastmod: postOf(item.url)?.lastmod }),
     }),
     mdx(),
   ],
